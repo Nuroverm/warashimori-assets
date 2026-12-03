@@ -1496,13 +1496,16 @@ body.is-portal-mode .gal-stage-root {
 (function () {
   'use strict';
 
-  var OUTFIT_TIERS = {"festival": ["祭典盛装", "祭典", "夏灯祭"], "sumo": ["相扑服", "摔跤服", "奉纳相扑", "廻し"], "onsen": ["温泉浴巾", "浴巾", "秘汤"], "casual": ["纳凉常服", "常服", "甚平", "私服"], "swim": ["海边泳装", "泳装", "泳裤"], "gym": ["昭和运动服", "运动服", "体操服"]};
+  var OUTFIT_TIERS = {"festival": ["祭典盛装", "祭典", "夏灯祭"], "sumo": ["相扑服", "摔跤服", "奉纳相扑", "廻し"], "onsen": ["温泉浴巾", "浴巾", "秘汤"], "casual": ["纳凉常服", "常服", "私服"], "swim": ["海边泳装", "泳装", "泳裤"], "gym": ["昭和运动服", "运动服", "体操服"]};
 
   function makeGodPreset(fileId, color, scale) {
+    var breath = 'dynamic/small/' + fileId + '_breath_alpha.webm';
     return {
       color: color,
       avatar: 'avatars/small/' + fileId + '.webp',
       sprite: 'sprites/small/' + fileId + '.png',
+      dynamicVideo: breath,
+      emotionVideos: { breath: breath },
       outfits: {},
       scale: scale || 0.90,
       offsetX: 0,
@@ -1511,13 +1514,19 @@ body.is-portal-mode .gal-stage-root {
   }
 
   function makeDualHumanPreset(smallFileId, adultFileId, color, smallScale) {
-    var adultPack = {
-      avatar: 'avatars/adult/' + adultFileId + '.webp',
-      sprite: 'sprites/adult/' + adultFileId + '.png'
-    };
+    var yBreath = 'dynamic/small/' + smallFileId + '_breath_alpha.webm';
+    var aBreath = 'dynamic/adult/' + adultFileId + '_breath_alpha.webm';
     var youthPack = {
       avatar: 'avatars/small/' + smallFileId + '.webp',
-      sprite: 'sprites/small/' + smallFileId + '.png'
+      sprite: 'sprites/small/' + smallFileId + '.png',
+      dynamicVideo: yBreath,
+      emotionVideos: { breath: yBreath }
+    };
+    var adultPack = {
+      avatar: 'avatars/adult/' + adultFileId + '.webp',
+      sprite: 'sprites/adult/' + adultFileId + '.png',
+      dynamicVideo: aBreath,
+      emotionVideos: { breath: aBreath }
     };
     var outfits = {
       少年态: youthPack,
@@ -1528,13 +1537,19 @@ body.is-portal-mode .gal-stage-root {
       原貌: adultPack
     };
     Object.keys(OUTFIT_TIERS).forEach(function (tier) {
+      var sb = 'dynamic_outfits/' + tier + '/small/' + smallFileId + '_breath_alpha.webm';
+      var ab = 'dynamic_outfits/' + tier + '/adult/' + adultFileId + '_breath_alpha.webm';
       var sPack = {
         avatar: 'avatars_outfits/' + tier + '/small/' + smallFileId + '.webp',
-        sprite: 'outfits/' + tier + '/small/' + smallFileId + '.png'
+        sprite: 'outfits/' + tier + '/small/' + smallFileId + '.png',
+        dynamicVideo: sb,
+        emotionVideos: { breath: sb }
       };
       var aPack = {
         avatar: 'avatars_outfits/' + tier + '/adult/' + adultFileId + '.webp',
-        sprite: 'outfits/' + tier + '/adult/' + adultFileId + '.png'
+        sprite: 'outfits/' + tier + '/adult/' + adultFileId + '.png',
+        dynamicVideo: ab,
+        emotionVideos: { breath: ab }
       };
       OUTFIT_TIERS[tier].forEach(function (alias) {
         outfits[alias] = sPack;
@@ -1546,6 +1561,8 @@ body.is-portal-mode .gal-stage-root {
       color: color,
       avatar: youthPack.avatar,
       sprite: youthPack.sprite,
+      dynamicVideo: yBreath,
+      emotionVideos: { breath: yBreath },
       outfits: outfits,
       scale: smallScale || 0.96,
       offsetX: 0,
@@ -1578,17 +1595,100 @@ body.is-portal-mode .gal-stage-root {
     globalVarKey: 'warashimori_media_config_v1',
     syncEvent: 'warashimori:media-config-updated',
     defaultAssetBaseUrl: 'https://testingcf.jsdelivr.net/gh/Nuroverm/warashimori-assets@main',
-    defaultBackdrop: '',
+    defaultBackdrop: 'backgrounds/bg_shrine.jpg',
     backdrops: [
-      { id: 'shrine', file: '', keywords: ['童守大社', '千鹤神殿', '神社', '本殿', '鸟居', '拜殿', '神乐'] },
-      { id: 'harbor', file: '', keywords: ['童守港', '码头', '防波堤', '灯塔', '海港', '渡船'] },
-      { id: 'orchard', file: '', keywords: ['香蜜台地', '果园', '柑橘', '白桃', '梯田'] },
-      { id: 'brewery', file: '', keywords: ['酒造', '酿酒', '酒窖', '黑泽酒造'] },
-      { id: 'town', file: '', keywords: ['潮风町', '商店街', '橘屋', '夜市', '夏灯祭', '祭典'] },
-      { id: 'bay', file: '', keywords: ['月牙湾', '沙滩', '海蚀洞', '浅海', '海边', '浪花'] },
-      { id: 'onsen', file: '', keywords: ['叶月亭', '温泉', '露天秘汤', '药汤', '浴池'] },
-      { id: 'school', file: '', keywords: ['旧校舍', '画室', '教室', '操场'] }
-    ],
+      {
+            "id": "shrine",
+            "file": "backgrounds/bg_shrine.jpg",
+            "keywords": [
+                  "童守大社",
+                  "千鹤神殿",
+                  "神社",
+                  "本殿",
+                  "鸟居",
+                  "拜殿",
+                  "神乐"
+            ]
+      },
+      {
+            "id": "harbor",
+            "file": "backgrounds/bg_harbor.jpg",
+            "keywords": [
+                  "童守港",
+                  "码头",
+                  "防波堤",
+                  "灯塔",
+                  "海港",
+                  "渡船"
+            ]
+      },
+      {
+            "id": "orchard",
+            "file": "backgrounds/bg_orchard.jpg",
+            "keywords": [
+                  "香蜜台地",
+                  "果园",
+                  "柑橘",
+                  "白桃",
+                  "梯田"
+            ]
+      },
+      {
+            "id": "brewery",
+            "file": "backgrounds/bg_brewery.jpg",
+            "keywords": [
+                  "酒造",
+                  "酿酒",
+                  "酒窖",
+                  "黑泽酒造"
+            ]
+      },
+      {
+            "id": "town",
+            "file": "backgrounds/bg_town.jpg",
+            "keywords": [
+                  "潮风町",
+                  "商店街",
+                  "橘屋",
+                  "夜市",
+                  "夏灯祭",
+                  "祭典"
+            ]
+      },
+      {
+            "id": "bay",
+            "file": "backgrounds/bg_bay.jpg",
+            "keywords": [
+                  "月牙湾",
+                  "沙滩",
+                  "海蚀洞",
+                  "浅海",
+                  "海边",
+                  "浪花"
+            ]
+      },
+      {
+            "id": "onsen",
+            "file": "backgrounds/bg_onsen.jpg",
+            "keywords": [
+                  "叶月亭",
+                  "温泉",
+                  "露天秘汤",
+                  "药汤",
+                  "浴池"
+            ]
+      },
+      {
+            "id": "school",
+            "file": "backgrounds/bg_school.jpg",
+            "keywords": [
+                  "旧校舍",
+                  "画室",
+                  "教室",
+                  "操场"
+            ]
+      }
+],
     themeTokens: {
       '--sz-blue': '#c4361f',
       '--sz-blue-light': '#d95338',

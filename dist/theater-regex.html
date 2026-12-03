@@ -1496,24 +1496,14 @@ body.is-portal-mode .gal-stage-root {
 (function () {
   'use strict';
 
-  var OUTFIT_TIERS = {"festival": ["祭典盛装", "祭典", "夏灯祭"], "sumo": ["相扑服", "摔跤服", "奉纳相扑", "廻し"], "onsen": ["温泉浴巾", "浴巾", "秘汤"]};
+  var OUTFIT_TIERS = {"festival": ["祭典盛装", "祭典", "夏灯祭"], "sumo": ["相扑服", "摔跤服", "奉纳相扑", "廻し"], "onsen": ["温泉浴巾", "浴巾", "秘汤"], "casual": ["纳凉常服", "常服", "甚平", "私服"]};
 
   function makeGodPreset(fileId, color, scale) {
-    var outfits = {};
-    Object.keys(OUTFIT_TIERS).forEach(function (tier) {
-      var pack = {
-        avatar: 'avatars_outfits/' + tier + '/small/' + fileId + '.webp',
-        sprite: 'outfits/' + tier + '/small/' + fileId + '.png'
-      };
-      OUTFIT_TIERS[tier].forEach(function (alias) {
-        outfits[alias] = pack;
-      });
-    });
     return {
       color: color,
       avatar: 'avatars/small/' + fileId + '.webp',
       sprite: 'sprites/small/' + fileId + '.png',
-      outfits: outfits,
+      outfits: {},
       scale: scale || 0.90,
       offsetX: 0,
       offsetY: 0

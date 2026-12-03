@@ -1496,12 +1496,24 @@ body.is-portal-mode .gal-stage-root {
 (function () {
   'use strict';
 
+  var OUTFIT_TIERS = {"festival": ["祭典盛装", "祭典", "夏灯祭"]};
+
   function makeGodPreset(fileId, color, scale) {
+    var outfits = {};
+    Object.keys(OUTFIT_TIERS).forEach(function (tier) {
+      var pack = {
+        avatar: 'avatars_outfits/' + tier + '/small/' + fileId + '.webp',
+        sprite: 'outfits/' + tier + '/small/' + fileId + '.png'
+      };
+      OUTFIT_TIERS[tier].forEach(function (alias) {
+        outfits[alias] = pack;
+      });
+    });
     return {
       color: color,
       avatar: 'avatars/small/' + fileId + '.webp',
       sprite: 'sprites/small/' + fileId + '.png',
-      outfits: {},
+      outfits: outfits,
       scale: scale || 0.90,
       offsetX: 0,
       offsetY: 0
@@ -1517,18 +1529,34 @@ body.is-portal-mode .gal-stage-root {
       avatar: 'avatars/small/' + smallFileId + '.webp',
       sprite: 'sprites/small/' + smallFileId + '.png'
     };
+    var outfits = {
+      少年态: youthPack,
+      少年: youthPack,
+      返童: youthPack,
+      成年态: adultPack,
+      成年: adultPack,
+      原貌: adultPack
+    };
+    Object.keys(OUTFIT_TIERS).forEach(function (tier) {
+      var sPack = {
+        avatar: 'avatars_outfits/' + tier + '/small/' + smallFileId + '.webp',
+        sprite: 'outfits/' + tier + '/small/' + smallFileId + '.png'
+      };
+      var aPack = {
+        avatar: 'avatars_outfits/' + tier + '/adult/' + adultFileId + '.webp',
+        sprite: 'outfits/' + tier + '/adult/' + adultFileId + '.png'
+      };
+      OUTFIT_TIERS[tier].forEach(function (alias) {
+        outfits[alias] = sPack;
+        outfits['少年' + alias] = sPack;
+        outfits['成年' + alias] = aPack;
+      });
+    });
     return {
       color: color,
       avatar: youthPack.avatar,
       sprite: youthPack.sprite,
-      outfits: {
-        少年态: youthPack,
-        少年: youthPack,
-        返童: youthPack,
-        成年态: adultPack,
-        成年: adultPack,
-        原貌: adultPack
-      },
+      outfits: outfits,
       scale: smallScale || 0.96,
       offsetX: 0,
       offsetY: 0
@@ -1554,7 +1582,6 @@ body.is-portal-mode .gal-stage-root {
   var CHAR_SAKU = makeDualHumanPreset('15_Saku_Youth', '15_Saku_Adult', '#3c6e71', 0.98);
   var CHAR_AOI = makeDualHumanPreset('16_Aoi_Youth', '16_Aoi_Adult', '#5c5499', 0.96);
 
-  // 《童守岛祈愿录》小剧场对话流 × Galgame 全屏舞台适配器（全员 17 人 · 28 套立绘与头像）
   window.__THEATER_ADAPTER__ = {
     id: 'warashimori',
     storageKey: 'warashimori_theater_gal_config_v1',
@@ -1589,95 +1616,32 @@ body.is-portal-mode .gal-stage-root {
       '--card': '#fbf6ea'
     },
     avatarColors: {
-      主角: '#2b5f8f',
-      你: '#2b5f8f',
-      命: '#c4361f',
-      铃: '#d98a1e',
-      琥珀: '#c96f32',
-      眠: '#6b5bb5',
-      汐: '#1f7f8c',
-      岚: '#b83c2a',
-      青木阳太: '#1f6fb2',
-      阳太: '#1f6fb2',
-      藤原苍真: '#3f8a4c',
-      苍真: '#3f8a4c',
-      黑泽诚司: '#2d3f5e',
-      诚司: '#2d3f5e',
-      森凛太郎: '#4a6b58',
-      凛太郎: '#4a6b58',
-      橘千寻: '#c87f2c',
-      千寻: '#c87f2c',
-      海野凪: '#1b6e8a',
-      凪: '#1b6e8a',
-      白石悠: '#5d738a',
-      悠: '#5d738a',
-      佐伯莲: '#8c3f4d',
-      莲: '#8c3f4d',
-      神代朔: '#3c6e71',
-      朔: '#3c6e71',
-      叶月葵: '#5c5499',
-      葵: '#5c5499'
+      主角: '#2b5f8f', 你: '#2b5f8f',
+      命: '#c4361f', 铃: '#d98a1e', 琥珀: '#c96f32', 眠: '#6b5bb5', 汐: '#1f7f8c', 岚: '#b83c2a',
+      青木阳太: '#1f6fb2', 阳太: '#1f6fb2', 藤原苍真: '#3f8a4c', 苍真: '#3f8a4c',
+      黑泽诚司: '#2d3f5e', 诚司: '#2d3f5e', 森凛太郎: '#4a6b58', 凛太郎: '#4a6b58',
+      橘千寻: '#c87f2c', 千寻: '#c87f2c', 海野凪: '#1b6e8a', 凪: '#1b6e8a',
+      白石悠: '#5d738a', 悠: '#5d738a', 佐伯莲: '#8c3f4d', 莲: '#8c3f4d',
+      神代朔: '#3c6e71', 朔: '#3c6e71', 叶月葵: '#5c5499', 葵: '#5c5499'
     },
     circleTags: {
-      主角: '祭典大统括',
-      你: '祭典大统括',
-      命: '中央主神',
-      铃: '欢宴玩具神',
-      琥珀: '大地丰饶神',
-      眠: '梦境星空神',
-      汐: '潮汐海原神',
-      岚: '山林狂风神',
-      青木阳太: '首席引航员',
-      阳太: '首席引航员',
-      藤原苍真: '香蜜果园少掌柜',
-      苍真: '香蜜果园少掌柜',
-      黑泽诚司: '百年酒造大当家',
-      诚司: '百年酒造大当家',
-      森凛太郎: '机关木雕匠',
-      凛太郎: '机关木雕匠',
-      橘千寻: '橘屋少掌柜',
-      千寻: '橘屋少掌柜',
-      海野凪: '月牙湾素潜海人',
-      凪: '月牙湾素潜海人',
-      白石悠: '北岬灯塔守望者',
-      悠: '北岬灯塔守望者',
-      佐伯莲: '旧校舍青年画家',
-      莲: '旧校舍青年画家',
-      神代朔: '童守大社主祭',
-      朔: '童守大社主祭',
-      叶月葵: '叶月亭温泉少当家',
-      葵: '叶月亭温泉少当家'
+      主角: '祭典大统括', 你: '祭典大统括',
+      命: '中央主神', 铃: '欢宴玩具神', 琥珀: '大地丰饶神', 眠: '梦境星空神', 汐: '潮汐海原神', 岚: '山林狂风神',
+      青木阳太: '首席引航员', 阳太: '首席引航员', 藤原苍真: '香蜜果园少掌柜', 苍真: '香蜜果园少掌柜',
+      黑泽诚司: '百年酒造大当家', 诚司: '百年酒造大当家', 森凛太郎: '机关木雕匠', 凛太郎: '机关木雕匠',
+      橘千寻: '橘屋少掌柜', 千寻: '橘屋少掌柜', 海野凪: '月牙湾素潜海人', 凪: '月牙湾素潜海人',
+      白石悠: '北岬灯塔守望者', 悠: '北岬灯塔守望者', 佐伯莲: '旧校舍青年画家', 莲: '旧校舍青年画家',
+      神代朔: '童守大社主祭', 朔: '童守大社主祭', 叶月葵: '叶月亭温泉少当家', 葵: '叶月亭温泉少当家'
     },
     presetCharacters: {
-      主角: CHAR_PROTAG,
-      你: CHAR_PROTAG,
-      命: CHAR_MIKOTO,
-      主神命: CHAR_MIKOTO,
-      铃: CHAR_SUZU,
-      琥珀: CHAR_KOHAKU,
-      眠: CHAR_NEMURU,
-      汐: CHAR_USHIO,
-      岚: CHAR_ARASHI,
-      青木阳太: CHAR_YOTA,
-      阳太: CHAR_YOTA,
-      藤原苍真: CHAR_SOMA,
-      苍真: CHAR_SOMA,
-      黑泽诚司: CHAR_SEIJI,
-      诚司: CHAR_SEIJI,
-      森凛太郎: CHAR_RINTARO,
-      凛太郎: CHAR_RINTARO,
-      橘千寻: CHAR_CHIHIRO,
-      千寻: CHAR_CHIHIRO,
-      海野凪: CHAR_NAGI,
-      凪: CHAR_NAGI,
-      白石悠: CHAR_YU,
-      悠: CHAR_YU,
-      佐伯莲: CHAR_REN,
-      莲: CHAR_REN,
-      神代朔: CHAR_SAKU,
-      朔: CHAR_SAKU,
-      叶月葵: CHAR_AOI,
-      葵: CHAR_AOI
+      主角: CHAR_PROTAG, 你: CHAR_PROTAG,
+      命: CHAR_MIKOTO, 主神命: CHAR_MIKOTO, 铃: CHAR_SUZU, 琥珀: CHAR_KOHAKU,
+      眠: CHAR_NEMURU, 汐: CHAR_USHIO, 岚: CHAR_ARASHI,
+      青木阳太: CHAR_YOTA, 阳太: CHAR_YOTA, 藤原苍真: CHAR_SOMA, 苍真: CHAR_SOMA,
+      黑泽诚司: CHAR_SEIJI, 诚司: CHAR_SEIJI, 森凛太郎: CHAR_RINTARO, 凛太郎: CHAR_RINTARO,
+      橘千寻: CHAR_CHIHIRO, 千寻: CHAR_CHIHIRO, 海野凪: CHAR_NAGI, 凪: CHAR_NAGI,
+      白石悠: CHAR_YU, 悠: CHAR_YU, 佐伯莲: CHAR_REN, 莲: CHAR_REN,
+      神代朔: CHAR_SAKU, 朔: CHAR_SAKU, 叶月葵: CHAR_AOI, 葵: CHAR_AOI
     }
   };
 })();

@@ -1,0 +1,10 @@
+# Local backup & QC working directories (do not push to GitHub)
+_backup_before_faceswap/
+_fullbody_check/
+_head_refs/
+_outfits_locked/
+_sprites_locked/
+_canonical_faces.json
+_faces.png
+_OVERVIEW_*.png
+_transfer_qc_report.json
